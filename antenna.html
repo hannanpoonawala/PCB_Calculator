@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antenna Calculator - PCB Design Tools</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-button">← Back to Home</a>
+        
+        <header>
+            <h1>Antenna Calculator</h1>
+            <p class="subtitle">WiFi, Bluetooth & RFID Antenna Design</p>
+            
+            <div class="unit-controls">
+                <div class="unit-group">
+                    <label>Length Unit</label>
+                    <div class="unit-selector">
+                        <div class="unit-option active" onclick="setLengthUnit('mm')" id="unit-mm">mm</div>
+                        <div class="unit-option" onclick="setLengthUnit('mil')" id="unit-mil">mil</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="calculator-page">
+            <h2>About Antenna Calculator</h2>
+            
+            <div class="description-section">
+                <h3>What It Calculates</h3>
+                <p>
+                    The Antenna Calculator provides precise dimensions for designing PCB antennas for wireless applications including 
+                    ESP32 WiFi (2.4GHz), Bluetooth (2.4GHz), and RFID systems (13.56MHz and UHF). PCB antennas offer cost-effective, 
+                    compact solutions for IoT devices.
+                </p>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('wifi')">WiFi 2.4GHz</button>
+                <button class="tab" onclick="switchTab('bluetooth')">Bluetooth</button>
+                <button class="tab" onclick="switchTab('rfid')">RFID</button>
+            </div>
+
+            <!-- WiFi Tab -->
+            <div id="wifi-tab" class="tab-content active">
+                <div class="description-section">
+                    <h3>ESP32 WiFi Antenna (2.4 GHz)</h3>
+                    <p>
+                        WiFi operates at 2.4 GHz (2400-2483.5 MHz). PCB antennas for ESP32 typically use inverted-F, monopole, 
+                        or meander line designs for compact size while maintaining good performance.
+                    </p>
+
+                    <div class="formula-box">
+                        <h4>Design Formulas</h4>
+                        <div class="formula">
+                            Wavelength (λ) = c / f = 300,000,000 / 2,450,000,000 = 0.122 m = 122 mm
+                        </div>
+                        <div class="formula">
+                            Quarter Wave (λ/4) = 122 / 4 = 30.5 mm
+                        </div>
+                        <div class="formula">
+                            Adjusted Length = (λ/4) × Velocity Factor
+                        </div>
+                        
+                        <div class="formula-variables">
+                            <ul>
+                                <li><strong>c</strong> = Speed of light (3 × 10⁸ m/s)</li>
+                                <li><strong>f</strong> = Frequency (2.45 GHz for WiFi center)</li>
+                                <li><strong>Velocity Factor</strong> = 0.95 (typical for PCB trace, depends on substrate)</li>
+                                <li><strong>Trace Width</strong> = 2-3mm for 50Ω impedance on FR4</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <h2>WiFi Antenna Calculator</h2>
+                
+                <div class="input-group">
+                    <label for="wifiFreq">Frequency (MHz):</label>
+                    <input type="number" id="wifiFreq" value="2450" step="1" min="2400" max="2500" placeholder="2400-2500 MHz">
+                </div>
+                
+                <div class="input-group">
+                    <label for="wifiAntennaType">Antenna Type:</label>
+                    <select id="wifiAntennaType">
+                        <option value="monopole">Monopole (λ/4)</option>
+                        <option value="inverted-f">Inverted-F (Compact)</option>
+                        <option value="meander">Meander Line (Ultra Compact)</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="wifiSubstrate">PCB Substrate:</label>
+                    <select id="wifiSubstrate">
+                        <option value="0.95">FR4 (εr = 4.4, VF = 0.95)</option>
+                        <option value="0.97">Rogers 4003 (εr = 3.55, VF = 0.97)</option>
+                        <option value="0.93">FR4 High Density (εr = 4.8, VF = 0.93)</option>
+                    </select>
+                </div>
+                
+                <button onclick="calculateWiFiAntenna()">Calculate WiFi Antenna</button>
+                <div id="wifiResult"></div>
+            </div>
+
+            <!-- Bluetooth Tab -->
+            <div id="bluetooth-tab" class="tab-content">
+                <div class="description-section">
+                    <h3>Bluetooth Antenna (2.4 GHz)</h3>
+                    <p>
+                        Bluetooth operates in the same 2.4 GHz ISM band as WiFi (2402-2480 MHz). Antenna designs are similar to WiFi, 
+                        though Bluetooth typically requires lower gain and can use smaller antennas due to shorter range requirements.
+                    </p>
+
+                    <div class="formula-box">
+                        <h4>Design Formulas</h4>
+                        <div class="formula">
+                            Wavelength (λ) = c / f = 300,000,000 / 2,441,000,000 = 0.123 m = 123 mm
+                        </div>
+                        <div class="formula">
+                            Quarter Wave (λ/4) = 123 / 4 = 30.75 mm
+                        </div>
+                        <div class="formula">
+                            Chip Antenna Alternative: 3-8mm ceramic antenna
+                        </div>
+                        
+                        <div class="formula-variables">
+                            <ul>
+                                <li><strong>BLE (Bluetooth Low Energy)</strong> uses same frequency but lower power</li>
+                                <li><strong>Matching Network</strong> typically requires LC matching for impedance</li>
+                                <li><strong>Ground Plane</strong> minimum 15mm × 15mm recommended</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <h2>Bluetooth Antenna Calculator</h2>
+                
+                <div class="input-group">
+                    <label for="btFreq">Frequency (MHz):</label>
+                    <input type="number" id="btFreq" value="2441" step="1" min="2402" max="2480" placeholder="2402-2480 MHz">
+                </div>
+                
+                <div class="input-group">
+                    <label for="btAntennaType">Antenna Type:</label>
+                    <select id="btAntennaType">
+                        <option value="monopole">Monopole (λ/4)</option>
+                        <option value="inverted-f">Inverted-F (Compact)</option>
+                        <option value="loop">Loop Antenna</option>
+                        <option value="chip">Chip Antenna (Reference)</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="btSubstrate">PCB Substrate:</label>
+                    <select id="btSubstrate">
+                        <option value="0.95">FR4 (εr = 4.4, VF = 0.95)</option>
+                        <option value="0.97">Rogers 4003 (εr = 3.55, VF = 0.97)</option>
+                        <option value="0.93">FR4 High Density (εr = 4.8, VF = 0.93)</option>
+                    </select>
+                </div>
+                
+                <button onclick="calculateBluetoothAntenna()">Calculate Bluetooth Antenna</button>
+                <div id="bluetoothResult"></div>
+            </div>
+
+            <!-- RFID Tab -->
+            <div id="rfid-tab" class="tab-content">
+                <div class="description-section">
+                    <h3>RFID Antenna Design</h3>
+                    <p>
+                        RFID systems operate at various frequencies. HF RFID uses 13.56 MHz with inductive coupling (loop antennas), 
+                        while UHF RFID uses 860-960 MHz with electromagnetic coupling (dipole antennas).
+                    </p>
+
+                    <div class="formula-box">
+                        <h4>HF RFID (13.56 MHz) - Loop Antenna</h4>
+                        <div class="formula">
+                            Inductance (L) = (N² × μ₀ × A) / l
+                        </div>
+                        <div class="formula">
+                            Wavelength = 22.1 m, Quarter Wave = 5.5 m (impractical for PCB)
+                        </div>
+                        <p>Loop antennas use resonance instead of wavelength matching.</p>
+                        
+                        <h4>UHF RFID (860-960 MHz) - Dipole Antenna</h4>
+                        <div class="formula">
+                            Wavelength (λ) at 915 MHz = 328 mm
+                        </div>
+                        <div class="formula">
+                            Half Wave Dipole = λ/2 = 164 mm
+                        </div>
+                        
+                        <div class="formula-variables">
+                            <ul>
+                                <li><strong>N</strong> = Number of turns in loop</li>
+                                <li><strong>A</strong> = Loop area</li>
+                                <li><strong>l</strong> = Loop length</li>
+                                <li><strong>Matching</strong> is critical for both HF and UHF RFID</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <h2>RFID Antenna Calculator</h2>
+                
+                <div class="input-group">
+                    <label for="rfidType">RFID Type:</label>
+                    <select id="rfidType" onchange="updateRFIDFreq()">
+                        <option value="hf">HF RFID (13.56 MHz)</option>
+                        <option value="uhf-us">UHF RFID - US (902-928 MHz)</option>
+                        <option value="uhf-eu">UHF RFID - EU (865-868 MHz)</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="rfidFreq">Frequency (MHz):</label>
+                    <input type="number" id="rfidFreq" value="13.56" step="0.01" placeholder="Enter frequency">
+                </div>
+                
+                <div id="hfRfidInputs" style="display: block;">
+                    <div class="input-group">
+                        <label for="loopWidth">Desired Loop Width (mm):</label>
+                        <input type="number" id="loopWidth" value="50" step="1" placeholder="e.g., 50">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="loopHeight">Desired Loop Height (mm):</label>
+                        <input type="number" id="loopHeight" value="80" step="1" placeholder="e.g., 80">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="numTurns">Number of Turns:</label>
+                        <input type="number" id="numTurns" value="3" step="1" min="1" max="10" placeholder="1-10">
+                    </div>
+                </div>
+                
+                <div id="uhfRfidInputs" style="display: none;">
+                    <div class="input-group">
+                        <label for="uhfSubstrate">PCB Substrate:</label>
+                        <select id="uhfSubstrate">
+                            <option value="0.95">FR4 (εr = 4.4, VF = 0.95)</option>
+                            <option value="0.97">Rogers 4003 (εr = 3.55, VF = 0.97)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button onclick="calculateRFIDAntenna()">Calculate RFID Antenna</button>
+                <div id="rfidResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="antenna.js"></script>
+</body>
+</html>

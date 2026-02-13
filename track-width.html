@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Width Calculator - PCB Design Tools</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-button">← Back to Home</a>
+        
+        <header>
+            <h1>Track Width Calculator</h1>
+            <p class="subtitle">IPC-2152 Current Capacity Standard</p>
+            
+            <div class="unit-controls">
+                <div class="unit-group">
+                    <label>Length Unit</label>
+                    <div class="unit-selector">
+                        <div class="unit-option active" onclick="setLengthUnit('mm')" id="unit-mm">mm</div>
+                        <div class="unit-option" onclick="setLengthUnit('mil')" id="unit-mil">mil</div>
+                    </div>
+                </div>
+                
+                <div class="unit-group">
+                    <label>Temperature Unit</label>
+                    <div class="unit-selector">
+                        <div class="unit-option active" onclick="setTempUnit('celsius')" id="temp-celsius">°C</div>
+                        <div class="unit-option" onclick="setTempUnit('fahrenheit')" id="temp-fahrenheit">°F</div>
+                        <div class="unit-option" onclick="setTempUnit('kelvin')" id="temp-kelvin">K</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="calculator-page">
+            <h2>About Track Width Calculator</h2>
+            
+            <div class="description-section">
+                <h3>What It Calculates</h3>
+                <p>
+                    The Track Width Calculator determines the minimum width required for a copper trace on a PCB to safely carry a specified current 
+                    while maintaining acceptable temperature limits. This is critical for power delivery, signal integrity, and preventing thermal damage.
+                </p>
+                
+                <h3>IPC-2152 Standard</h3>
+                <p>
+                    This calculator implements the <strong>IPC-2152</strong> standard, which replaced the older IPC-2221A charts. IPC-2152 provides 
+                    more accurate formulas based on extensive testing and considers various factors including copper thickness, ambient temperature, 
+                    temperature rise, and whether the trace is on an external or internal layer.
+                </p>
+
+                <div class="formula-box">
+                    <h4>Formula Used</h4>
+                    <div class="formula">
+                        Area = (I / (k × ΔT^b))^(1/c)
+                    </div>
+                    <div class="formula">
+                        Track Width = Area / Copper Thickness
+                    </div>
+                    
+                    <div class="formula-variables">
+                        <h4>Where:</h4>
+                        <ul>
+                            <li><strong>I</strong> = Current in Amperes</li>
+                            <li><strong>ΔT</strong> = Temperature rise above ambient (°C)</li>
+                            <li><strong>k</strong> = Constant (0.048 for external, 0.024 for internal layers)</li>
+                            <li><strong>b</strong> = 0.44 (empirical constant)</li>
+                            <li><strong>c</strong> = 0.725 (empirical constant)</li>
+                            <li><strong>Area</strong> = Cross-sectional area in square mils</li>
+                            <li><strong>Copper Thickness</strong> = In mils (1 oz = 1.37 mils)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Additional Calculations</h3>
+                <p>
+                    The calculator also provides resistance, voltage drop, and power dissipation calculations using standard electrical formulas:
+                </p>
+                <div class="formula-box">
+                    <div class="formula">
+                        Resistance (R) = ρ × L / A
+                    </div>
+                    <div class="formula">
+                        Voltage Drop (V) = I × R
+                    </div>
+                    <div class="formula">
+                        Power Dissipation (P) = I² × R
+                    </div>
+                    <div class="formula-variables">
+                        <ul>
+                            <li><strong>ρ</strong> = Copper resistivity (1.724 × 10⁻⁸ Ω·m at 20°C)</li>
+                            <li><strong>L</strong> = Length of trace</li>
+                            <li><strong>A</strong> = Cross-sectional area</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Calculator</h2>
+            
+            <div class="input-group">
+                <label for="current">Current (Amps):</label>
+                <input type="number" id="current" step="0.1" min="0" placeholder="Enter current in Amps">
+            </div>
+            
+            <div class="input-group">
+                <label for="ambientTemp">Ambient Temperature (<span id="ambientTempUnit">°C</span>):</label>
+                <input type="number" id="ambientTemp" value="25" step="1" placeholder="Default: 25°C">
+            </div>
+            
+            <div class="input-group">
+                <label for="tempRise">Temperature Rise (<span id="tempRiseUnit">°C</span>):</label>
+                <input type="number" id="tempRise" value="10" step="1" min="0" placeholder="Default: 10°C">
+            </div>
+            
+            <div class="input-group">
+                <label for="copperThickness">Copper Thickness:</label>
+                <select id="copperThickness">
+                    <option value="0.5">0.5 oz (17.5 µm)</option>
+                    <option value="1" selected>1 oz (35 µm)</option>
+                    <option value="2">2 oz (70 µm)</option>
+                    <option value="3">3 oz (105 µm)</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <label for="trackType">Track Type:</label>
+                <select id="trackType">
+                    <option value="external">External Layer</option>
+                    <option value="internal">Internal Layer</option>
+                </select>
+            </div>
+            
+            <button onclick="calculateTrackWidth()">Calculate Track Width</button>
+            <div id="trackWidthResult"></div>
+        </div>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="track-width.js"></script>
+</body>
+</html>

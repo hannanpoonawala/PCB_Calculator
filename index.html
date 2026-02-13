@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCB Design Calculator - IPC-2221</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PCB Design Calculator Suite</h1>
+            <p class="subtitle">IPC-2221 Standard Compliant Tools</p>
+            
+            <div class="unit-controls">
+                <div class="unit-group">
+                    <label>Length Unit</label>
+                    <div class="unit-selector">
+                        <div class="unit-option active" onclick="setLengthUnit('mm')" id="unit-mm">mm</div>
+                        <div class="unit-option" onclick="setLengthUnit('mil')" id="unit-mil">mil</div>
+                    </div>
+                </div>
+                
+                <div class="unit-group">
+                    <label>Temperature Unit</label>
+                    <div class="unit-selector">
+                        <div class="unit-option active" onclick="setTempUnit('celsius')" id="temp-celsius">°C</div>
+                        <div class="unit-option" onclick="setTempUnit('fahrenheit')" id="temp-fahrenheit">°F</div>
+                        <div class="unit-option" onclick="setTempUnit('kelvin')" id="temp-kelvin">K</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="calculator-grid">
+            <a href="track-width.html" class="calculator-card-link">
+                <div class="calculator-card">
+                    <div class="card-icon">📏</div>
+                    <h2>Track Width Calculator</h2>
+                    <p>Calculate minimum copper trace width based on current, temperature, and copper thickness using IPC-2152 standards.</p>
+                    <div class="card-arrow">→</div>
+                </div>
+            </a>
+
+            <a href="via-current.html" class="calculator-card-link">
+                <div class="calculator-card">
+                    <div class="card-icon">⚡</div>
+                    <h2>Via Current Capacity</h2>
+                    <p>Determine maximum current capacity for plated vias based on geometry and thermal limits.</p>
+                    <div class="card-arrow">→</div>
+                </div>
+            </a>
+
+            <a href="clearance.html" class="calculator-card-link">
+                <div class="calculator-card">
+                    <div class="card-icon">↔️</div>
+                    <h2>Minimum Clearance</h2>
+                    <p>Calculate required spacing between conductors at different voltages per IPC-2221B standards.</p>
+                    <div class="card-arrow">→</div>
+                </div>
+            </a>
+
+            <a href="annular-ring.html" class="calculator-card-link">
+                <div class="calculator-card">
+                    <div class="card-icon">⭕</div>
+                    <h2>Annular Ring Calculator</h2>
+                    <p>Validate copper ring around drilled holes meets IPC-6012 class requirements for reliability.</p>
+                    <div class="card-arrow">→</div>
+                </div>
+            </a>
+
+            <a href="antenna.html" class="calculator-card-link">
+                <div class="calculator-card">
+                    <div class="card-icon">📡</div>
+                    <h2>Antenna Calculator</h2>
+                    <p>Design antennas for ESP32 WiFi, Bluetooth, and RFID applications with precise dimensions.</p>
+                    <div class="card-arrow">→</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="info-section">
+            <h2>About IPC Standards</h2>
+            <div class="info-content">
+                <div class="info-item">
+                    <h3>IPC-2221</h3>
+                    <p>Generic standard on printed board design covering conductor spacing, width, mounting, and thermal management.</p>
+                </div>
+                <div class="info-item">
+                    <h3>IPC-2152</h3>
+                    <p>Standard for determining current carrying capacity in printed board design, replacing IPC-2221A charts.</p>
+                </div>
+                <div class="info-item">
+                    <h3>IPC-6012</h3>
+                    <p>Qualification and performance specification for rigid printed boards with various class requirements.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="common.js"></script>
+</body>
+</html>

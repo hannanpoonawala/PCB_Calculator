@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Via Current Capacity Calculator - PCB Design Tools</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-button">← Back to Home</a>
+        
+        <header>
+            <h1>Via Current Capacity Calculator</h1>
+            <p class="subtitle">IPC-2152 Via Current Standard</p>
+            
+            <div class="unit-controls">
+                <div class="unit-group">
+                    <label>Length Unit</label>
+                    <div class="unit-selector">
+                        <div class="unit-option active" onclick="setLengthUnit('mm')" id="unit-mm">mm</div>
+                        <div class="unit-option" onclick="setLengthUnit('mil')" id="unit-mil">mil</div>
+                    </div>
+                </div>
+                
+                <div class="unit-group">
+                    <label>Temperature Unit</label>
+                    <div class="unit-selector">
+                        <div class="unit-option active" onclick="setTempUnit('celsius')" id="temp-celsius">°C</div>
+                        <div class="unit-option" onclick="setTempUnit('fahrenheit')" id="temp-fahrenheit">°F</div>
+                        <div class="unit-option" onclick="setTempUnit('kelvin')" id="temp-kelvin">K</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="calculator-page">
+            <h2>About Via Current Capacity Calculator</h2>
+            
+            <div class="description-section">
+                <h3>What It Calculates</h3>
+                <p>
+                    The Via Current Capacity Calculator determines the maximum current that can safely pass through a plated through-hole via 
+                    based on its physical dimensions and thermal characteristics. Vias are critical for carrying current between PCB layers, 
+                    and insufficient via capacity can lead to overheating and failure.
+                </p>
+                
+                <h3>IPC-2152 Standard</h3>
+                <p>
+                    This calculator uses the <strong>IPC-2152</strong> standard for via current capacity calculations. The standard provides 
+                    empirical formulas based on extensive testing that account for the via barrel's copper plating thickness and cross-sectional area.
+                </p>
+
+                <div class="formula-box">
+                    <h4>Formulas Used</h4>
+                    <div class="formula">
+                        Barrel Area = π × ((D_outer / 2)² - (D_hole / 2)²)
+                    </div>
+                    <div class="formula">
+                        D_outer = D_hole + 2 × Plating Thickness
+                    </div>
+                    <div class="formula">
+                        Current = k × Area^0.725 × ΔT^0.44
+                    </div>
+                    
+                    <div class="formula-variables">
+                        <h4>Where:</h4>
+                        <ul>
+                            <li><strong>D_hole</strong> = Drilled hole diameter (before plating)</li>
+                            <li><strong>D_outer</strong> = Finished hole diameter (after plating)</li>
+                            <li><strong>Plating Thickness</strong> = Copper plating on via walls (typically 25µm)</li>
+                            <li><strong>Area</strong> = Cross-sectional area of copper barrel in square mils</li>
+                            <li><strong>k</strong> = 0.024 (internal layer coefficient, conservative)</li>
+                            <li><strong>ΔT</strong> = Temperature rise above ambient (°C)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Important Considerations</h3>
+                <p>
+                    <strong>Multiple Vias:</strong> For high-current applications, use multiple vias in parallel. The current capacities add 
+                    approximately linearly (though with some derating for thermal interaction).
+                </p>
+                <p>
+                    <strong>Safety Margin:</strong> Always apply a 20-30% derating factor for reliability. The calculator provides theoretical 
+                    maximum values; real-world conditions may reduce capacity.
+                </p>
+            </div>
+
+            <h2>Calculator</h2>
+            
+            <div class="input-group">
+                <label for="viaDiameter">Via Hole Diameter (mm):</label>
+                <input type="number" id="viaDiameter" step="0.01" min="0" placeholder="e.g., 0.3">
+            </div>
+            
+            <div class="input-group">
+                <label for="viaPlating">Plating Thickness (µm):</label>
+                <input type="number" id="viaPlating" value="25" step="1" min="0" placeholder="Default: 25 µm">
+            </div>
+            
+            <div class="input-group">
+                <label for="viaTempRise">Temperature Rise (<span id="tempRiseUnit">°C</span>):</label>
+                <input type="number" id="viaTempRise" value="10" step="1" min="0" placeholder="Default: 10°C">
+            </div>
+            
+            <button onclick="calculateViaCurrent()">Calculate Via Current</button>
+            <div id="viaCurrentResult"></div>
+        </div>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="via-current.js"></script>
+</body>
+</html>

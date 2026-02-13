@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annular Ring Calculator - PCB Design Tools</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-button">← Back to Home</a>
+        
+        <header>
+            <h1>Annular Ring Calculator</h1>
+            <p class="subtitle">IPC-6012 PCB Class Standards</p>
+            
+            <div class="unit-controls">
+                <div class="unit-group">
+                    <label>Length Unit</label>
+                    <div class="unit-selector">
+                        <div class="unit-option active" onclick="setLengthUnit('mm')" id="unit-mm">mm</div>
+                        <div class="unit-option" onclick="setLengthUnit('mil')" id="unit-mil">mil</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="calculator-page">
+            <h2>About Annular Ring Calculator</h2>
+            
+            <div class="description-section">
+                <h3>What It Calculates</h3>
+                <p>
+                    The Annular Ring Calculator validates that the copper ring around a drilled hole is sufficient for reliable 
+                    electrical connection and mechanical strength. The annular ring is the copper pad that surrounds a via or 
+                    plated through-hole, providing the connection point for the barrel plating.
+                </p>
+                
+                <h3>IPC-6012 Standard</h3>
+                <p>
+                    This calculator uses <strong>IPC-6012</strong> qualification standards for rigid printed boards. The standard 
+                    defines three classes of boards with different annular ring requirements based on the application's reliability needs.
+                </p>
+
+                <div class="formula-box">
+                    <h4>Calculation Formula</h4>
+                    <div class="formula">
+                        Annular Ring Width = (Pad Diameter - Drill Diameter) / 2
+                    </div>
+                    
+                    <div class="formula-variables">
+                        <h4>Minimum Requirements:</h4>
+                        <ul>
+                            <li><strong>Class 1:</strong> 0.05mm (50µm / 2 mils) - General electronics, consumer products</li>
+                            <li><strong>Class 2:</strong> 0.08mm (80µm / 3.1 mils) - Dedicated service, industrial equipment</li>
+                            <li><strong>Class 3:</strong> 0.13mm (130µm / 5.1 mils) - High reliability, aerospace, medical</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>PCB Class Definitions</h3>
+                <div class="formula-box">
+                    <h4>Class 1: General Electronic Products</h4>
+                    <p>Products where cosmetic imperfections are not important and the major requirement is function of the completed board.</p>
+                    
+                    <h4>Class 2: Dedicated Service Electronic Products</h4>
+                    <p>Products where continued performance and extended life are required, and for which uninterrupted service is desired.</p>
+                    
+                    <h4>Class 3: High Reliability Electronic Products</h4>
+                    <p>Products where continued high performance or performance-on-demand is critical, equipment downtime cannot be tolerated, 
+                    and the equipment must function when required.</p>
+                </div>
+
+                <h3>Important Considerations</h3>
+                <p>
+                    <strong>Manufacturing Tolerances:</strong> Annular rings account for drilling misalignment, which typically ranges 
+                    from 0.05mm to 0.15mm depending on manufacturer capabilities.
+                </p>
+                <p>
+                    <strong>Design Margin:</strong> Always add safety margin beyond minimum requirements to account for manufacturing 
+                    variations and ensure high yield.
+                </p>
+            </div>
+
+            <h2>Calculator</h2>
+            
+            <div class="input-group">
+                <label for="padDiameter">Pad Diameter (mm):</label>
+                <input type="number" id="padDiameter" step="0.01" min="0" placeholder="e.g., 1.0">
+            </div>
+            
+            <div class="input-group">
+                <label for="drillDiameter">Drill Diameter (mm):</label>
+                <input type="number" id="drillDiameter" step="0.01" min="0" placeholder="e.g., 0.6">
+            </div>
+            
+            <div class="input-group">
+                <label for="pcbClass">PCB Class:</label>
+                <select id="pcbClass">
+                    <option value="1">Class 1 (General Electronics)</option>
+                    <option value="2" selected>Class 2 (Dedicated Service)</option>
+                    <option value="3">Class 3 (High Reliability)</option>
+                </select>
+            </div>
+            
+            <button onclick="calculateAnnularRing()">Calculate Annular Ring</button>
+            <div id="annularRingResult"></div>
+        </div>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="annular-ring.js"></script>
+</body>
+</html>
