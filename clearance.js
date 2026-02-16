@@ -90,7 +90,7 @@ function calculateClearance() {
                     </defs>
                     
                     <!-- PCB substrate background -->
-                    <rect x="30" y="120" width="${340 + visualClearance}" height="80" fill="url(#pcbGrad)" stroke="#2d5129" stroke-width="1" opacity="0.5"/>
+                    <rect x="50" y="120" width="${340 + visualClearance}" height="80" fill="url(#pcbGrad)" stroke="#2d5129" stroke-width="1" opacity="0.5"/>
                     
                     <!-- Left conductor (Live) -->
                     <rect x="80" y="130" width="90" height="60" fill="url(#copperGrad)" stroke="#6b4d00" stroke-width="1.5" rx="4" filter="url(#shadow)"/>
@@ -103,13 +103,13 @@ function calculateClearance() {
                     <text x="${215 + visualClearance}" y="172" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">0V</text>
                     
                     <!-- Clearance dimension line -->
-                    <line x1="170" y1="240" x2="${170 + visualClearance}" y1="240" 
+                    <line x1="170" y1="240" x2="${170 + visualClearance}" y2="240" 
                           stroke="#1a56db" stroke-width="2.5" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)"/>
                     <line x1="170" y1="235" x2="170" y2="245" stroke="#1a56db" stroke-width="2"/>
                     <line x1="${170 + visualClearance}" y1="235" x2="${170 + visualClearance}" y2="245" stroke="#1a56db" stroke-width="2"/>
                     
                     <!-- Clearance label with background -->
-                    <rect x="${150 + visualClearance/2 - 45}" y="250" width="90" height="24" fill="white" stroke="#1a56db" stroke-width="1.5" rx="4" filter="url(#shadow)"/>
+                    <rect x="${150 + visualClearance/2}" y="250" width="90" height="24" fill="white" stroke="#1a56db" stroke-width="1.5" rx="4" filter="url(#shadow)"/>
                     <text x="${195 + visualClearance/2}" y="262" text-anchor="middle" fill="#374151" font-size="10" font-weight="600">CLEARANCE</text>
                     <text x="${195 + visualClearance/2}" y="273" text-anchor="middle" fill="#1a56db" font-size="13" font-weight="700">${formatLength(clearance)}</text>
                     
