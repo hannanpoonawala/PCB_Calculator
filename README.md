@@ -3,7 +3,6 @@
 A comprehensive web-based calculator suite for PCB design engineers, implementing IPC-2221, IPC-2152, and IPC-6012 standards. Features professional visualizations, unit conversions, and precise calculations for track width, via current capacity, conductor clearance, annular rings, and antenna design.
 
 ![PCB Design Calculator](https://img.shields.io/badge/PCB-Design%20Calculator-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
 ![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-yellow)
 ![IPC Standards](https://img.shields.io/badge/Standards-IPC--2221%20%7C%20IPC--2152%20%7C%20IPC--6012-orange)
 
@@ -195,65 +194,6 @@ All calculations are based on official IPC standards and have been validated aga
 - ✓ Perform thermal analysis for high-power applications
 - ✓ Consult full IPC standards for production designs
 
-## 🤝 Contributing
-
-Contributions are welcome! Here's how you can help:
-
-1. **Fork the repository**
-2. **Create a feature branch**
-   ```bash
-   git checkout -b feature/AmazingFeature
-   ```
-3. **Commit your changes**
-   ```bash
-   git commit -m 'Add some AmazingFeature'
-   ```
-4. **Push to the branch**
-   ```bash
-   git push origin feature/AmazingFeature
-   ```
-5. **Open a Pull Request**
-
-### Areas for Contribution
-
-- [ ] Additional IPC standards (IPC-2221B updates)
-- [ ] More antenna types (Patch, PIFA, etc.)
-- [ ] Impedance calculator (Z0 for traces)
-- [ ] Thermal calculator (copper pour sizing)
-- [ ] Via stitching calculator
-- [ ] Differential pair calculator
-- [ ] Export to PDF/Excel functionality
-- [ ] Multi-language support
-- [ ] Dark/Light theme toggle
-
-## 📝 License
-
-This project is licensed under the MIT License - see below for details:
-
-```
-MIT License
-
-Copyright (c) 2024 PCB Design Calculator
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
 ## ⚠️ Disclaimer
 
 This calculator is provided as a design aid tool. While calculations are based on IPC standards:
@@ -264,46 +204,11 @@ This calculator is provided as a design aid tool. While calculations are based o
 - Perform thermal and electrical verification
 - This tool does not replace professional engineering judgment
 
-## 📧 Contact & Support
-
-- **Issues:** Please use GitHub Issues for bug reports
-- **Questions:** Open a discussion in GitHub Discussions
-- **Email:** support@pcbcalculator.com (for commercial inquiries)
-
 ## 🙏 Acknowledgments
 
 - **IPC** - For maintaining comprehensive PCB design standards
 - **ESP32 Community** - For WiFi/Bluetooth antenna reference designs
 - **RFID Engineers** - For antenna design best practices
 - **Open Source Community** - For inspiration and support
-
-## 📈 Roadmap
-
-### Version 2.0 (Planned)
-- [ ] Impedance calculator (Microstrip, Stripline)
-- [ ] Thermal via calculator
-- [ ] Differential pair calculator
-- [ ] Multi-layer stackup calculator
-- [ ] Export calculations to PDF
-- [ ] Save/Load project functionality
-
-### Version 2.5 (Future)
-- [ ] API for integration with CAD tools
-- [ ] Component library
-- [ ] Material database
-- [ ] Design rule checker
-- [ ] Cost estimation tool
-
----
-
-<div align="center">
-
-**Made with ❤️ for PCB Design Engineers**
-
-⭐ **Star this repo if you find it helpful!** ⭐
-
-[Report Bug](https://github.com/yourusername/pcb-design-calculator/issues) · 
-[Request Feature](https://github.com/yourusername/pcb-design-calculator/issues) · 
-[Documentation](https://github.com/yourusername/pcb-design-calculator/wiki)
 
 </div>
